@@ -4,8 +4,8 @@
  * Plugin Name:       		Shopkeeper Extender
  * Plugin URI:        		https://shopkeeper.wp-theme.design/
  * Description:       		Extends the functionality of Shopkeeper with theme specific features.
- * Version:           		2.0
- * Author:            		GetBowtied
+ * Version:           		2.1
+ * Author:            		Get Bowtied
  * Author URI:				https://getbowtied.com
  * Text Domain:				shopkeeper-extender
  * Domain Path:				/languages/
@@ -68,7 +68,7 @@ if ( ! class_exists( 'ShopkeeperExtender' ) ) :
 			include_once( 'includes/widgets/social-media.php' );
 
 			// Gutenberg Blocks
-			include_once( dirname( __FILE__ ) . '/includes/gbt-blocks/index.php' );
+			//include_once( dirname( __FILE__ ) . '/includes/gbt-blocks/index.php' );
 
             // Shopkeeper Dependent Components
 			if( function_exists('shopkeeper_theme_slug') ) {
