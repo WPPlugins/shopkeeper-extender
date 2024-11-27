@@ -375,7 +375,7 @@ if (!class_exists('GBT_Dashboard_Setup')) {
             }
 
             // Get the current URL
-            $current_url = (isset($_SERVER['HTTPS']) ? "https://" : "http://") . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+            $current_url = (isset($_SERVER['HTTPS']) ? "https://" : "http://") . $_SERVER['HTTP_HOST'];
 
             // Modify the user agent header
             $response = wp_remote_get($remote_url, [
