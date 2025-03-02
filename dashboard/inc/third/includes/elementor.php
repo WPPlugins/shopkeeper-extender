@@ -46,10 +46,23 @@ class Elementor_Gbt_Third_Party_Plugin {
 
 	// Scripts
 	public function enqueue_scripts()
-	{	   
-	   global $wp_version;
-	   wp_enqueue_script( 'gbt-third-party-plugins', plugin_dir_url( __DIR__ ) . 'assets/js/elementor.js', array('jquery'), $wp_version, true );
-	   wp_localize_script(
+	{
+		// Create an instance of the GBT_Dashboard_Setup class
+    	$gbt_dashboard_setup = GBT_Dashboard_Setup::init();
+        
+    	// Get base paths and theme version
+    	$base_paths = $gbt_dashboard_setup->get_base_paths();
+    	$theme_version_gbt_dash = $gbt_dashboard_setup->get_theme_version();	   
+	   
+	   	wp_enqueue_script(
+			'gbt-third-party-plugins',
+			$base_paths['url'] . '/dashboard/inc/third/assets/js/elementor.js',
+			array('jquery'),
+			$theme_version_gbt_dash,
+			true
+		);
+	 
+	   	wp_localize_script(
 	    	'gbt-third-party-plugins',
 	    	'gbt_elementor',
 	    	array(
