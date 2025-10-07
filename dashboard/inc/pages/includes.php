@@ -15,18 +15,8 @@ if (!function_exists('getbowtied_dashboard_pages_styles_and_scripts')) {
 		// Create an instance of the GBT_Dashboard_Setup class
 		$gbt_dashboard_setup = GBT_Dashboard_Setup::init();
 
-		// Our page slugs based on actual registered pages
-		$our_pages = array(
-			'getbowtied-dashboard',    // Main dashboard page
-			'getbowtied-help',         // Help page
-			'getbowtied-templates',    // Templates page
-			'getbowtied-diagnostics'   // Diagnostics page
-		);
-
-		// Add license page only if theme is not block-shop
-		if ($gbt_dashboard_setup->get_theme_slug() !== 'block-shop') {
-			$our_pages[] = 'getbowtied-license';      // License page
-		}
+		// Get dashboard page slugs from centralized method
+		$our_pages = $gbt_dashboard_setup->get_dashboard_page_slugs();
 
 		// Only load our assets on our pages
 		if (!in_array($_GET['page'], $our_pages)) {

@@ -27,6 +27,9 @@ require_once($base_paths['path'] . '/dashboard/inc/classes/class-license-server-
 // Include Theme Price Updater class
 require_once($base_paths['path'] . '/dashboard/inc/classes/class-theme-price-updater.php');
 
+// Include Theme Updates handler
+require_once($base_paths['path'] . '/dashboard/inc/classes/class-theme-updates.php');
+
 // Update includes to use base_paths
 include_once($base_paths['path'] . '/dashboard/inc/pages/includes.php');
 include_once($base_paths['path'] . '/dashboard/inc/pages/pages.php');

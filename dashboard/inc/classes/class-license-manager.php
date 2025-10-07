@@ -350,7 +350,7 @@ class GBT_License_Manager
 
 		// Add help link
 		$help_url = admin_url('admin.php?page=getbowtied-help');
-		$error_message .= sprintf(' <a href="%s" class="text-blue-600 hover:text-blue-800">Need help?</a>', esc_url($help_url));
+		$error_message .= sprintf(' <a href="%s" class="text-[var(--color-wp-blue)] hover:text-[var(--color-wp-blue-darker)]">Need help?</a>', esc_url($help_url));
 
 		return [
 			'success' => false,
@@ -490,7 +490,7 @@ class GBT_License_Manager
 	private function format_domain_restriction_error(array $server_response): array
 	{
 		// Create a custom error message for domain restriction
-		$error_message = 'This purchase code is already active on another domain. To use this license on your current domain, please deactivate it first from the original site or <a href="' . esc_url(GBT_Dashboard_Setup::init()->get_theme_config('theme_sales_page_url')) . '" target="_blank" class="text-blue-600 hover:text-blue-800">buy another license</a> for this site.';
+		$error_message = 'This purchase code is already active on another domain. To use this license on your current domain, please deactivate it first from the original site or <a href="' . esc_url(GBT_Dashboard_Setup::init()->get_theme_config('theme_sales_page_url')) . '" target="_blank" class="text-[var(--color-wp-blue)] hover:text-[var(--color-wp-blue-darker)]">buy another license</a> for this site.';
 
 		// Try to extract domain from message if available
 		if (isset($server_response['message']) && strpos($server_response['message'], 'active on') !== false) {
@@ -498,7 +498,7 @@ class GBT_License_Manager
 			if (isset($matches[1])) {
 				$active_domain = $matches[1];
 				$error_message = sprintf(
-					'This purchase code is already active on "%s". To use this license on your current domain, please deactivate it first from the original site or <a href="%s" target="_blank" class="text-blue-600 hover:text-blue-800">buy another license</a> for this site.',
+					'This purchase code is already active on "%s". To use this license on your current domain, please deactivate it first from the original site or <a href="%s" target="_blank" class="text-[var(--color-wp-blue)] hover:text-[var(--color-wp-blue-darker)]">buy another license</a> for this site.',
 					$active_domain,
 					esc_url(GBT_Dashboard_Setup::init()->get_theme_config('theme_sales_page_url'))
 				);
@@ -507,7 +507,7 @@ class GBT_License_Manager
 
 		// Add help link
 		$help_url = admin_url('admin.php?page=getbowtied-help');
-		$error_message .= sprintf(' <a href="%s" class="text-blue-600 hover:text-blue-800">Need help?</a>', esc_url($help_url));
+		$error_message .= sprintf(' <a href="%s" class="text-[var(--color-wp-blue)] hover:text-[var(--color-wp-blue-darker)]">Need help?</a>', esc_url($help_url));
 
 		return [
 			'success' => false,
@@ -839,7 +839,7 @@ class GBT_License_Manager
 	 * @param int $threshold_days The number of days threshold to consider "close to expiring"
 	 * @return bool True if close to expiring, false otherwise
 	 */
-	public function is_support_expiring_soon(int $threshold_days = 30): bool
+	public function is_support_expiring_soon(int $threshold_days = 14): bool
 	{
 		$days_remaining = $this->get_support_days_remaining();
 

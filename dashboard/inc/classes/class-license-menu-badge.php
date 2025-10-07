@@ -58,8 +58,8 @@ class GBT_License_Menu_Badge
             return true;
         }
         
-        // Check if expiring soon (within 14 days)
-        if ($license_manager->is_support_expiring_soon(14)) {
+        // Check if expiring soon
+        if ($license_manager->is_support_expiring_soon()) {
             return true;
         }
         
@@ -116,7 +116,7 @@ class GBT_License_Menu_Badge
      */
     private function get_badge_html()
     {
-        return '<span class="update-plugins count-1"><span class="plugin-count">1</span></span>';
+        return '<span class="update-plugins count-1"><span class="plugin-count">!</span></span>';
     }
 }
 

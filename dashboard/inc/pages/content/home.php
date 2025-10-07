@@ -31,8 +31,8 @@ if (!function_exists('getbowtied_home_content')) {
 					<div class="lg:pr-8">
 						<div class="lg:max-w-lg">
 							<div class="flex items-center gap-3">
-								<span class="inline-flex items-center gap-x-1.5 rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white">
-									<svg class="size-2 fill-green-400" viewBox="0 0 6 6" aria-hidden="true">
+								<span class="inline-flex items-center gap-x-1.5 rounded-md bg-[var(--color-wp-gray-dark)] px-3 py-1.5 text-xs font-medium text-white">
+									<svg class="size-2 fill-[var(--color-wp-green)]" viewBox="0 0 6 6" aria-hidden="true">
 										<circle cx="3" cy="3" r="3" />
 									</svg>
 									VERSION <?php echo esc_html($theme_version_gbt_dash); ?>
@@ -111,7 +111,7 @@ if (!function_exists('getbowtied_home_content')) {
 										<dd class="text-sm text-gray-500">Increase your revenue by offering all popular payment methods with no monthly fees or setup costs.</dd>
 										<dt class="sr-only">Role</dt>
 										<dd class="mt-3">
-											<span class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset">Revenue Booster</span>
+											<span class="inline-flex items-center rounded-full bg-[var(--color-wp-green)]/10 px-2 py-1 text-xs font-medium text-[var(--color-wp-green)] ring-1 ring-[var(--color-wp-green)]/20 ring-inset">Revenue Booster</span>
 										</dd>
 									</dl>
 								</div>
@@ -136,7 +136,7 @@ if (!function_exists('getbowtied_home_content')) {
 										<dd class="text-sm text-gray-500">Boost your average order value by creating compelling product packages that encourage larger purchases.</dd>
 										<dt class="sr-only">Role</dt>
 										<dd class="mt-3">
-											<span class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset">Revenue Booster</span>
+											<span class="inline-flex items-center rounded-full bg-[var(--color-wp-green)]/10 px-2 py-1 text-xs font-medium text-[var(--color-wp-green)] ring-1 ring-[var(--color-wp-green)]/20 ring-inset">Revenue Booster</span>
 										</dd>
 									</dl>
 								</div>
@@ -161,7 +161,7 @@ if (!function_exists('getbowtied_home_content')) {
 										<dd class="text-sm text-gray-500">Reduce support inquiries and enhance customer satisfaction by providing real-time delivery updates.</dd>
 										<dt class="sr-only">Role</dt>
 										<dd class="mt-3">
-											<span class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset">Revenue Booster</span>
+											<span class="inline-flex items-center rounded-full bg-[var(--color-wp-green)]/10 px-2 py-1 text-xs font-medium text-[var(--color-wp-green)] ring-1 ring-[var(--color-wp-green)]/20 ring-inset">Revenue Booster</span>
 										</dd>
 									</dl>
 								</div>
@@ -186,7 +186,7 @@ if (!function_exists('getbowtied_home_content')) {
 										<dd class="text-sm text-gray-500">Generate additional revenue streams and attract new customers by offering flexible digital gift options.</dd>
 										<dt class="sr-only">Role</dt>
 										<dd class="mt-3">
-											<span class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset">Revenue Booster</span>
+											<span class="inline-flex items-center rounded-full bg-[var(--color-wp-green)]/10 px-2 py-1 text-xs font-medium text-[var(--color-wp-green)] ring-1 ring-[var(--color-wp-green)]/20 ring-inset">Revenue Booster</span>
 										</dd>
 									</dl>
 								</div>

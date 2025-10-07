@@ -378,7 +378,7 @@ class GBT_License_Server_Connector
 	private function get_site_domain(): string
 	{
 		$domain = parse_url(home_url(), PHP_URL_HOST);
-		return $domain ?: $_SERVER['HTTP_HOST'] ?? 'unknown';
+		return $domain ?: ( isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : 'unknown' );
 	}
 
 	/**

@@ -7,7 +7,7 @@
 jQuery(document).ready(function($) {
     // Cache DOM elements
     const $modal = $('#license-types-help-modal');
-    const $showButton = $('#show-license-types-help');
+    const $showButton = $('.show-license-types-help');
     const $closeButton = $('#close-license-types-help');
     const $backdrop = $modal.find('.fixed.inset-0.bg-gray-500\\/75');
     const $modalContent = $modal.find('.relative.transform');

@@ -99,6 +99,28 @@ if (!class_exists('GBT_Dashboard_Setup')) {
             return $this->base_paths;
         }
 
+        /**
+         * Get dashboard page slugs
+         * Centralized method to avoid duplication (DRY principle)
+         *
+         * @return array Array of dashboard page slugs
+         */
+        public function get_dashboard_page_slugs() {
+            $pages = array(
+                'getbowtied-dashboard',
+                'getbowtied-help',
+                'getbowtied-templates'
+            );
+
+            // Add diagnostics and license pages only if theme is not block-shop
+            if ($this->theme_slug_gbt_dash !== 'block-shop') {
+                $pages[] = 'getbowtied-diagnostics';
+                $pages[] = 'getbowtied-license';
+            }
+
+            return $pages;
+        }
+
         private function initialize_theme_properties() {
             $this->theme_slug_gbt_dash = get_template();
             $theme = wp_get_theme(get_template());
@@ -179,34 +201,6 @@ if (!class_exists('GBT_Dashboard_Setup')) {
                     gbt_notification_handler()->clear_all_notification_transients();
                 }
                 
-                // Clear license notification dismissals to show them after update
-                /* Commented out to prevent license notification reset on theme update
-                if (class_exists('GBT_License_Subscription_Checker')) {
-                    $theme_slug = $this->get_theme_slug();
-                    
-                    // Get the option keys for dismissals
-                    $expired_option = 'getbowtied_theme_license_subscription_expired_dismissed';
-                    $expiring_option = 'getbowtied_theme_license_subscription_expiring_soon_dismissed';
-                    
-                    // Get the current dismissal data
-                    $expired_data = get_option($expired_option, []);
-                    $expiring_data = get_option($expiring_option, []);
-                    
-                    // Remove dismissals for this theme
-                    if (isset($expired_data[$theme_slug])) {
-                        unset($expired_data[$theme_slug]);
-                        update_option($expired_option, $expired_data);
-                    }
-                    
-                    if (isset($expiring_data[$theme_slug])) {
-                        unset($expiring_data[$theme_slug]);
-                        update_option($expiring_option, $expiring_data);
-                    }
-                    
-                    // The no-license notification also uses the expired_option, but we've already cleared that
-                }
-                */
-                
                 $this->redirect_to_dashboard();
             }
         }
@@ -259,7 +253,7 @@ if (!class_exists('GBT_Dashboard_Setup')) {
 
             if ($activation_state['is_pending_activation']) {
                 echo sprintf('<p style="text-align:center">Incorrect email? <b><a href="%s">Update your profile</a></b>.</p>',
-                    admin_url('profile.php')
+                    esc_url( admin_url('profile.php') )
                 );
             }
 
@@ -470,7 +464,7 @@ if (!class_exists('GBT_Dashboard_Setup')) {
 
         private function fetch_and_cache_message($transient_key) {
             $remote_url = 'https://getbowtied.net/' . $this->theme_slug_gbt_dash . '-dashboard-notifications';
-            $user_agent = $_SERVER['HTTP_USER_AGENT'];
+            $user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
             $os = 'Unknown OS';
             $browser = 'Unknown Browser';
 
@@ -497,7 +491,7 @@ if (!class_exists('GBT_Dashboard_Setup')) {
             }
 
             // Get the current URL
-            $current_url = (isset($_SERVER['HTTPS']) ? "https://" : "http://") . $_SERVER['HTTP_HOST'];
+            $current_url = (isset($_SERVER['HTTPS']) ? "https://" : "http://") . ( isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '' );
 
             $response = wp_remote_get($remote_url, [
                 'headers' => [

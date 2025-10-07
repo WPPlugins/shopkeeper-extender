@@ -14,7 +14,7 @@ class Theme_LI {
     private static $option_suffix = '7dhe8jde45';
     
     // Time period in days before changing option to true
-    private static $days_period = 1;
+    private static $days_period = 3;
 
     // Current theme slug
     private static $theme_slug = '';
