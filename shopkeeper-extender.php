@@ -2,15 +2,17 @@
 
 /**
  * Plugin Name:       		Shopkeeper Extender
- * Plugin URI:        		https://shopkeeper.wp-theme.design/
+ * Plugin URI:        		https://shopkeeper.getbowtied.com
  * Description:       		Extends the functionality of Shopkeeper with theme specific features.
- * Version:           		6.2
+ * Version:           		11.7
  * Author:            		Get Bowtied
  * Author URI:				https://getbowtied.com
+ * License:					GPL v2 or later
+ * License URI:				https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:				shopkeeper-extender
  * Domain Path:				/languages/
  * Requires at least: 		6.0
- * Tested up to: 			6.7.2
+ * Tested up to: 			7.2
  *
  * @package  Shopkeeper Extender
  * @author   GetBowtied
@@ -18,14 +20,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
-} // Exit if accessed directly
-
-require 'core/updater/plugin-update-checker.php';
-$myUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
-	'https://raw.githubusercontent.com/getbowtied/shopkeeper-extender/master/core/updater/assets/plugin.json',
-	__FILE__,
-	'shopkeeper-extender'
-);
+}
 
 if ( ! class_exists( 'ShopkeeperExtender' ) ) :
 
@@ -33,7 +28,6 @@ if ( ! class_exists( 'ShopkeeperExtender' ) ) :
 
 		private static $instance = null;
 		private static $initialized = false;
-		private $theme_slug;
 
 		private function __construct() {
 			// Empty constructor - initialization happens in init_instance
@@ -52,8 +46,6 @@ if ( ! class_exists( 'ShopkeeperExtender' ) ) :
 			
 			$version = ( isset(get_plugin_data( __FILE__ )['Version']) && !empty(get_plugin_data( __FILE__ )['Version']) ) ? get_plugin_data( __FILE__ )['Version'] : '1.0';
 			define ( 'SK_EXT_VERSION', $version );
-
-			$this->theme_slug = 'shopkeeper';
 
 			// Move existing constructor code here
 			if( function_exists('shopkeeper_theme_slug') ) {
@@ -90,14 +82,6 @@ if ( ! class_exists( 'ShopkeeperExtender' ) ) :
 
 			}
 
-			if ( is_admin() ) {
-				global $gbt_dashboard_params;
-				$gbt_dashboard_params = array(
-					'gbt_theme_slug' => $this->theme_slug,
-				);
-				include_once( dirname( __FILE__ ) . '/dashboard/index.php' );
-			}
-
 			self::$initialized = true;
 		}
 
@@ -121,6 +105,9 @@ if ( ! class_exists( 'ShopkeeperExtender' ) ) :
 	}
 
 endif;
+
+// Theme updater: newest library version among active companions wins on plugins_loaded.
+require_once dirname( __FILE__ ) . '/core/theme-updater/loader.php';
 
 add_action( 'after_setup_theme', function() {
     ShopkeeperExtender::init();

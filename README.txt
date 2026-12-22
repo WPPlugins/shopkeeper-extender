@@ -2,8 +2,8 @@
 Contributors: getbowtied
 Tags: shopkeeper, woocommerce, theme
 Requires at least: 6.0
-Tested up to: 6.7.2
-Stable tag: 6.2
+Tested up to: 7.2
+Stable tag: 11.7
 Requires PHP: 7.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -16,6 +16,15 @@ Companion plugin for the [Shopkeeper Theme](https://1.envato.market/getbowtied-t
 
 **What is Shopkeeper?**
 [Shopkeeper](https://1.envato.market/getbowtied-to-shopkeeper) is a WordPress/WooCommerce Theme that helps you easily create a blazingly fast, professional and responsive website for eCommerce and beyond.
+
+== External services ==
+
+Optional WooCommerce **product sharing** outputs links to third-party sharing pages. A visitor’s browser only contacts these services if they choose to use a share button.
+
+* **What data is sent and when:** The share URL includes the product page address and text such as the product title; Pinterest may also include the product image URL. The plugin does not make separate background requests to these services—only the generated links and optional Open Graph meta tags for social previews on the product page.
+* Meta (Facebook) — Terms: https://www.facebook.com/legal/terms | Privacy: https://www.facebook.com/privacy/policy/
+* X — Terms: https://x.com/en/tos | Privacy: https://x.com/en/privacy
+* Pinterest — Terms: https://policy.pinterest.com/en/terms-of-service | Privacy: https://policy.pinterest.com/en/privacy-policy
 
 == Features ==
 
@@ -133,11 +142,107 @@ Experience the difference that Shopkeeper can make for your online store and sta
 
 Start your journey to success today and elevate your online store to the next level with Shopkeeper!
 
-[Shopkeeper Demo](https://shopkeeper.wp-theme.design/)
+[Shopkeeper Demo](https://shopkeeper.getbowtied.com)
 
 == Changelog ==
 
-= 6.2 =
+= 11.7 =
+* Compatibility update with WooCommerce 11.4.1.
+
+= 11.6 =
+* Compatibility update with WordPress 7.2.0.
+
+= 11.5 =
+* Compatibility update with WordPress 7.1.5.
+* Compatibility update with WooCommerce 11.3.1.
+
+= 11.3 =
+* Compatibility update with WordPress 7.1.4.
+* Compatibility update with WooCommerce 11.2.2.
+* Fix: Resolve iframe content issue in theme update details.
+* Compatibility update with WPBakery Page Builder 9.1.
+
+= 11.2 =
+* Security: Patched Dashboard SDK, recommended alongside the critical PHP security fixes of October 21, 2026 (CVE-2026-109618, CVE-2026-109619)
+* Maintenance: Compatibility updates for WordPress 7.1.3
+* Maintenance: Compatibility updates for WooCommerce 10.2.1
+
+= 11.1 =
+* Update: Compatibility with WordPress 7.1.3
+* Security: A patched version of the Dashboard SDK to address several low-severity security issues identified in the SDK
+
+= 11.0 =
+* Notice: Shopkeeper ThemeForest version has reached end of life. Updates on ThemeForest stop after October 1, 2026.
+* Convert your ThemeForest purchase code into a new license key in your WordPress dashboard.
+* Future releases, updates, and support are available exclusively on our new platform.
+* Questions? Reach us at https://getbowtied.com/support/
+
+= 10.1.1 =
+- Update Compatibility with WordPress 7.1.2
+- Update Compatibility with WooCommerce 11.1.2
+
+= 10.0.7 =
+- Update Compatibility with WordPress 7.1.1
+- Update Compatibility with WooCommerce 11.1.1
+
+= 10.0.6 =
+* Newer updater always wins via versioned loader and GBT_Extender_Theme_Updater_Core; detach legacy direct-require hooks
+= 10.0.5 =
+- Detect current themes via GBT_Theme_Update_Notice; use marker files only on front/cron when the dashboard is not loaded
+
+= 10.0.4 =
+- Suppress legacy license-subscription admin notices when the fallback owns theme updates
+
+= 10.0.3 =
+- Fix fallback staying inactive when the theme ships both the new marker file and legacy license-gated updates
+
+= 10.0.2 =
+- Ensure the fallback theme updater always replaces older theme update notices
+
+= 10.0.1 =
+- Add option to enable theme auto-updates from the update notice
+
+= 10.0 =
+- Add fallback theme updater for older theme versions
+
+= 8.0 =
+- Update Compatibility with WordPress 7.1.0
+- Update Compatibility with WooCommerce 11.0.1
+
+= 7.7 =
+- Update Compatibility with WooCommerce 10.8.1
+
+= 7.6 =
+- Update Compatibility with WordPress 7.0.0
+- Update Compatibility with WooCommerce 10.7.0
+
+= 7.5 =
+- Maintenance: Data Sanitization/Escaping
+
+= 7.3 =
+- Update Compatibility with WordPress 6.9.4
+- Update Compatibility with WooCommerce 10.6.1
+
+= 7.2 =
+- Update Compatibility with WooCommerce 10.4.3
+
+= 7.1 =
+- Update Compatibility with WordPress 6.9
+- Update Compatibility with WooCommerce 10.3.6
+
+= 6.9 =
+- Maintenance update
+
+= 6.8 =
+- Update Compatibility with WooCommerce 10.3.4
+
+= 6.7 =
+- Maintenance: Data Sanitization/Escaping
+
+= 6.6 =
+- Fix: In some configurations, the theme cannot be updated manually
+
+= 6.5 =
 - Update Compatibility with WordPress 6.8.3
 - Update Compatibility with WooCommerce 10.2.2
 
@@ -219,7 +324,7 @@ Start your journey to success today and elevate your online store to the next le
 - Small maintenance updates
 
 = 2.3 =
-- New: If the [Shopkeeper Theme](https://shopkeeper.wp-theme.design/) is not activated, a notification is displayed in the dashboard.
+- New: If the [Shopkeeper Theme](https://shopkeeper.getbowtied.com) is not activated, a notification is displayed in the dashboard.
 
 = 2.2 =
 - Removed: WordPress Blocks are deprecated.
